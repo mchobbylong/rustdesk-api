@@ -29,6 +29,9 @@ on:
         default: 'https://github.com/lejianwen/rustdesk-api-web'
 
 env:
+  http_proxy: ${{ secrets.BUILD_PROXY_URL }}
+  https_proxy: ${{ secrets.BUILD_PROXY_URL }}
+  no_proxy: localhost,127.0.0.1,::1
   LATEST_TAG: latest
   WEBCLIENT_SOURCE_LOCATION: ${{ github.event.inputs.WEBCLIENT_SOURCE_LOCATION || 'https://github.com/lejianwen/rustdesk-api-web' }}
   BASE_IMAGE_NAMESPACE: ${{ github.event.inputs.BASE_IMAGE_NAMESPACE || github.actor }}
