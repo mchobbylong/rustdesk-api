@@ -60,7 +60,7 @@ jobs:
           repository: mchobbylong/rustdesk-api-web
           path: rustdesk-api-web
           ref: master
-          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          token: ${{ secrets.PRIVATE_REPO_TOKEN || github.token }}
           persist-credentials: false
 
       - name: Set up Go environment

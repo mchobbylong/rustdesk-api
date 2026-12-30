@@ -25,8 +25,9 @@ app:
 1. 备份数据库，更新 API 二进制及完整 resources，启动后数据库版本 276
    会给现有 user_token 表增量添加续期字段。
 2. 构建并更新 `mchobbylong/rustdesk-api-web` 的后台 dist；API 的两个构建
-   工作流已切换到该私有仓库，需在 API 仓库配置拥有前端 Contents:read
-   权限的 `PRIVATE_REPO_TOKEN` Secret。客户端仓库的同名 Secret 不会自动共享。
+   工作流已切换到该仓库。公开仓库默认使用 `GITHUB_TOKEN`，无需额外 Secret；
+   如果以后将前端设为私有，需在 API 仓库设置拥有前端 Contents:read 权限的
+   `PRIVATE_REPO_TOKEN` Secret，工作流会优先使用它。另一仓库的 Secret 不自动共享。
 3. 清除旧网页缓存或重新加载页面，安装新版定制客户端，重新登录一次。
    旧登录不会自动补发长期凭据，新客户端连接旧 API 也会保留旧模式。
 4. 验证后台进入同源 Web Client、桌面/文件传输新连接及重连。
