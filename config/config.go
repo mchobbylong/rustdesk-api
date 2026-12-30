@@ -20,6 +20,9 @@ type App struct {
 	RegisterStatus     int           `mapstructure:"register-status"`
 	ShowSwagger        int           `mapstructure:"show-swagger"`
 	TokenExpire        time.Duration `mapstructure:"token-expire"`
+	AccessTokenExpire  time.Duration `mapstructure:"access-token-expire"`
+	RefreshTokenExpire time.Duration `mapstructure:"refresh-token-expire"`
+	RefreshRetryWindow time.Duration `mapstructure:"refresh-retry-window"`
 	WebSso             bool          `mapstructure:"web-sso"`
 	DisablePwdLogin    bool          `mapstructure:"disable-pwd-login"`
 	TeamMode           bool          `mapstructure:"team-mode"`
@@ -83,6 +86,9 @@ func Init(rowVal *Config, path string) *viper.Viper {
 	// Don't default from conf/config.yaml: much of it is placeholders.
 	v.SetDefault("app.captcha-threshold", 3)
 	v.SetDefault("app.token-expire", "168h")
+	v.SetDefault("app.access-token-expire", "1h")
+	v.SetDefault("app.refresh-token-expire", "2160h")
+	v.SetDefault("app.refresh-retry-window", "30s")
 	v.SetDefault("app.team-mode", false)
 	// Registered defaults also make env-only overrides visible to Unmarshal when the file
 	// has no linuxdo section; empty means the built-in endpoints are used.
@@ -112,7 +118,7 @@ func Init(rowVal *Config, path string) *viper.Viper {
 	*/
 	// Older releases shipped these as a bare number of seconds, which decodes
 	// as nanoseconds. A second or more of nanoseconds already works, so it stays.
-	for _, k := range []string{"app.token-expire", "jwt.expire-duration"} {
+	for _, k := range []string{"app.token-expire", "jwt.expire-duration", "app.access-token-expire", "app.refresh-token-expire", "app.refresh-retry-window"} {
 		if n, ok := v.Get(k).(int); ok && n > 0 && time.Duration(n) < time.Second {
 			v.Set(k, time.Duration(n)*time.Second)
 		}

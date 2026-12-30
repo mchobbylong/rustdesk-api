@@ -97,7 +97,7 @@ func (ct *Login) Login(c *gin.Context) {
 
 	// 登录成功，清除登录限制
 	loginLimiter.RemoveAttempts(clientIp)
-	responseLoginSuccess(c, u, ut.Token)
+	responseSessionLoginSuccess(c, u, ut)
 }
 func (ct *Login) Captcha(c *gin.Context) {
 	loginLimiter := global.LoginLimiter
@@ -231,7 +231,20 @@ func (ct *Login) OidcAuthQuery(c *gin.Context) {
 	if ut == nil {
 		return
 	}
-	responseLoginSuccess(c, u, ut.Token)
+	responseSessionLoginSuccess(c, u, ut)
+}
+
+func responseSessionLoginSuccess(c *gin.Context, u *model.User, ut *model.UserToken) {
+	session, ok := api.LoginSession(c, ut)
+	if !ok {
+		return
+	}
+	lp := &adResp.LoginPayload{}
+	lp.FromUser(u)
+	lp.SessionTokens = session
+	lp.Token = ut.Token
+	lp.RouteNames = service.AllService.UserService.RouteNames(u)
+	response.Success(c, lp)
 }
 
 func responseLoginSuccess(c *gin.Context, u *model.User, token string) {

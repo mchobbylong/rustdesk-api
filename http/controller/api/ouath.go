@@ -130,7 +130,12 @@ func (o *Oauth) OidcAuthQuery(c *gin.Context) {
 		return
 	}
 	clientStrategy, clientModifiedAt := ClientStrategyForPeer()
+	session, ok := LoginSession(c, ut)
+	if !ok {
+		return
+	}
 	c.JSON(http.StatusOK, apiResp.LoginRes{
+		SessionTokens:    session,
 		AccessToken:      ut.Token,
 		Type:             "access_token",
 		User:             *(&apiResp.UserPayload{}).FromUser(u),

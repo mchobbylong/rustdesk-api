@@ -3,6 +3,7 @@ package admin
 import "github.com/lejianwen/rustdesk-api/v2/model"
 
 type LoginPayload struct {
+	*model.SessionTokens
 	Username   string   `json:"username"`
 	Email      string   `json:"email"`
 	Avatar     string   `json:"avatar"`

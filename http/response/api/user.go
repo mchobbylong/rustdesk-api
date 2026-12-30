@@ -50,11 +50,12 @@ func (up *UserPayload) FromUser(user *model.User) *UserPayload {
 	}
 */
 type LoginRes struct {
-	Type             string                `json:"type"`
-	AccessToken      string                `json:"access_token"`
-	User             UserPayload           `json:"user"`
-	Secret           string                `json:"secret,omitempty"`
-	TfaType          string            	   `json:"tfa_type,omitempty"`
+	*model.SessionTokens
+	Type        string      `json:"type"`
+	AccessToken string      `json:"access_token"`
+	User        UserPayload `json:"user"`
+	Secret      string      `json:"secret,omitempty"`
+	TfaType     string      `json:"tfa_type,omitempty"`
 	// 主控端策略，登录时随响应下发；字段名与被控端心跳的 strategy/modified_at 隔离，
 	// 避免客户端共用同一个本地时间戳（strategy_timestamp）导致两条通道互相覆盖震荡
 	// 客户端比对本地 client_strategy_timestamp，不一致时应用 config_options 并更新时间戳

@@ -11,7 +11,7 @@ func Cors() gin.HandlerFunc {
 		origin := c.GetHeader("Origin")
 		//fmt.Println("origin", origin)
 		c.Header("Access-Control-Allow-Origin", origin)
-		c.Header("Access-Control-Allow-Headers", "api-token,content-type,authorization ")
+		c.Header("Access-Control-Allow-Headers", "api-token,content-type,authorization,x-rustdesk-session")
 		c.Header("Access-Control-Allow-Methods", c.Request.Method)
 		c.Header("Access-Control-Allow-Credentials", "true")
 		if c.Request.Method == "OPTIONS" {

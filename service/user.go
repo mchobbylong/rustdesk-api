@@ -261,6 +261,14 @@ func (us *UserService) Update(u *model.User) error {
 			return errors.New("The last admin user cannot be disabled or demoted")
 		}
 	}
+	if u.Status == model.COMMON_STATUS_DISABLED {
+		return DB.Transaction(func(tx *gorm.DB) error {
+			if err := tx.Model(u).Updates(u).Error; err != nil {
+				return err
+			}
+			return tx.Where("user_id = ?", u.Id).Delete(&model.UserToken{}).Error
+		})
+	}
 	return DB.Model(u).Updates(u).Error
 }
 
@@ -505,6 +513,9 @@ func (us *UserService) RefreshAccessToken(ut *model.UserToken) {
 }
 
 func (us *UserService) AutoRefreshAccessToken(ut *model.UserToken) {
+	if ut.RefreshHash != "" {
+		return
+	}
 	if ut.ExpiredAt-time.Now().Unix() < Config.App.TokenExpire.Milliseconds()/3000 {
 		us.RefreshAccessToken(ut)
 	}

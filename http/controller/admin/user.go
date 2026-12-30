@@ -348,5 +348,5 @@ func (ct *User) Register(c *gin.Context) {
 		Ip:     c.ClientIP(),
 		Type:   model.LoginLogTypeAccount,
 	})
-	responseLoginSuccess(c, u, ut.Token)
+	responseSessionLoginSuccess(c, u, ut)
 }
