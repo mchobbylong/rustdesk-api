@@ -4,10 +4,10 @@ const TEMP = 'flutter-temp-cache';
 const CACHE_NAME = 'flutter-app-cache';
 
 const RESOURCES = {"session_bootstrap.js": "74d36a866fb497afd1f99f5c981f8a0f",
-"session_core.js": "09f37b9f4a796e5427d37e08c00b0c0b",
+"session_core.js": "39f7142d1054a4f05286a748f53ffbea",
 "favicon.png": "5dcef449791fa27946b3d35ad8803796",
 "main.dart.js": "388e9fec864ad225f4f0e3fb2c63f841",
-"flutter_bootstrap.js": "f3fb1419ed829a83b890c924ada667d6",
+"flutter_bootstrap.js": "4dc030b9552d2cbd480cc9b0f7a6a6f9",
 "canvaskit/canvaskit.wasm": "1f237a213d7370cf95f443d896176460",
 "canvaskit/canvaskit.js": "66177750aff65a66cb07bb44b8c6422b",
 "canvaskit/skwasm.wasm": "9f0c0c02b82a910d12ce0543ec130e60",
@@ -19,7 +19,7 @@ const RESOURCES = {"session_bootstrap.js": "74d36a866fb497afd1f99f5c981f8a0f",
 "canvaskit/canvaskit.js.symbols": "48c83a2ce573d9692e8d970e288d75f7",
 "canvaskit/skwasm.js": "694fda5704053957c2594de355805228",
 "share.js": "9fc4672b4910371afa2e2163a54c6293",
-"load_bridge.js": "d0c8326f9dd234686410f6ad8d4a029a",
+"load_bridge.js": "fb2714877094df98a29e09b60a79db6f",
 "version.json": "857c634eaa7241d873c1386298368b5d",
 "tweetnacl.min.js": "f5d2adfc82ea03ecff05df1b241181b9",
 "pkg/web_bridge_bg.wasm": "13ecc8fdbd97aaf8b30c891c2a49a490",
@@ -111,8 +111,8 @@ const RESOURCES = {"session_bootstrap.js": "74d36a866fb497afd1f99f5c981f8a0f",
 "assets/FontManifest.json": "f4f31d18ca443c7bfb50340e84b860d5",
 "assets/shaders/ink_sparkle.frag": "ecc85a2e95f5e9f53123dcaf8cb9b6ce",
 "flutter.js": "f393d3c16b631f36852323de8e583132",
-"index.html": "df32d017dbd24b361bcadaf590d3f2b8",
-"/": "df32d017dbd24b361bcadaf590d3f2b8",
+"index.html": "7a668856df3ce9ed5be21cdeedbab1b4",
+"/": "7a668856df3ce9ed5be21cdeedbab1b4",
 "manifest.json": "4b5dfbb08964d9dba0a0ccef7efa2ed3"};
 // The application shell files that are downloaded before a service worker can
 // start.
